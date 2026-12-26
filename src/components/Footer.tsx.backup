@@ -1,0 +1,233 @@
+import { Link } from "react-router-dom";
+import { Brain, Mail, Github, Twitter, Linkedin, Facebook, Instagram, Heart, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+const Footer = () => {
+  const year = new Date().getFullYear();
+
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // TODO: Implementar lógica de newsletter
+    console.log("Newsletter subscription");
+  };
+
+  return (
+    <footer className="relative border-t bg-gradient-to-b from-muted/50 to-muted/80 mt-20">
+      {/* Decorative gradient */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+
+      <div className="container mx-auto px-4 py-16">
+        {/* Newsletter Section */}
+        <div className="mb-16 pb-12 border-b border-muted-foreground/10">
+          <div className="max-w-4xl mx-auto text-center">
+            <h3 className="text-2xl md:text-3xl font-bold mb-3">
+              Fique por dentro das novidades
+            </h3>
+            <p className="text-muted-foreground mb-6">
+              Receba atualizações sobre novos conteúdos, recursos e dicas exclusivas de algoritmos
+            </p>
+            <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+              <Input
+                type="email"
+                placeholder="Seu melhor e-mail"
+                className="flex-1 bg-background/50 border-muted-foreground/20 focus:border-primary"
+                required
+              />
+              <Button type="submit" className="gap-2 group">
+                Inscrever-se
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </form>
+          </div>
+        </div>
+
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+          {/* Brand Section */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="flex items-center gap-2">
+              <div className="p-2 bg-primary/10 rounded-lg">
+                <Brain className="h-7 w-7 text-primary" />
+              </div>
+              <span className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                AlgoMaster
+              </span>
+            </div>
+            <p className="text-muted-foreground max-w-sm leading-relaxed">
+              Plataforma educacional dedicada a formar profissionais que dominam algoritmos e complexidade computacional.
+              Aprenda, pratique e evolua com conteúdo de qualidade.
+            </p>
+
+            {/* Social Links */}
+            <div className="pt-2">
+              <h4 className="text-sm font-semibold mb-3">Siga-nos</h4>
+              <div className="flex items-center gap-2">
+                <a
+                  href="mailto:hello@algomaster.com"
+                  aria-label="Email"
+                  className="p-2 rounded-lg bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://github.com/estevam5s"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="p-2 rounded-lg bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                >
+                  <Github className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="p-2 rounded-lg bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Twitter"
+                  className="p-2 rounded-lg bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                >
+                  <Twitter className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="p-2 rounded-lg bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                >
+                  <Facebook className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="p-2 rounded-lg bg-background/50 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                >
+                  <Instagram className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Links Columns */}
+          <div>
+            <h4 className="text-sm font-semibold mb-4 text-foreground">Plataforma</h4>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link to="/aulas" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">Aulas</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/price" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">Preços</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/big-o" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">Big O</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/app-mobile" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">App Mobile</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold mb-4 text-foreground">Empresa</h4>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link to="/sobre" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">Sobre</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">Blog</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/contato" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">Contato</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/carreiras" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">Carreiras</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold mb-4 text-foreground">Recursos</h4>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link to="/docs" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">Documentação</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/suporte" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">Suporte</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">FAQ</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/status" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="group-hover:translate-x-1 transition-transform">Status</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-muted-foreground/10">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex flex-col sm:flex-row items-center gap-4 text-sm text-muted-foreground">
+              <span>© {year} AlgoMaster. Todos os direitos reservados.</span>
+              <div className="flex items-center gap-4">
+                <Link to="/termos" className="hover:text-primary transition-colors">
+                  Termos de Uso
+                </Link>
+                <span className="text-muted-foreground/50">•</span>
+                <Link to="/privacidade" className="hover:text-primary transition-colors">
+                  Privacidade
+                </Link>
+                <span className="text-muted-foreground/50">•</span>
+                <Link to="/cookies" className="hover:text-primary transition-colors">
+                  Cookies
+                </Link>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <span>Feito com</span>
+              <Heart className="h-4 w-4 text-red-500 fill-red-500 animate-pulse" />
+              <span>para educação de qualidade</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

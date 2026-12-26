@@ -1,0 +1,8 @@
+[
+  {
+    "type": "header",
+    "severity": "low",
+    "name": "CSP fraca",
+    "note": "CSP permite unsafe-inline/eval sem nonce"
+  }
+]

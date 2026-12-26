@@ -1,0 +1,182 @@
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
+import { LoadingProvider, useLoading } from "@/contexts/LoadingContext";
+import { AlgoBotProvider } from "@/contexts/AlgoBotContext";
+import { CookieConsentProvider } from "@/contexts/CookieConsentContext";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { SplashScreen } from "@/components/SplashScreen";
+import { PageTransition } from "@/components/PageTransition";
+import { RouteProgressBar } from "@/components/RouteProgressBar";
+import { ScrollToTop } from "@/components/ScrollToTop";
+import { AlgoBot } from "@/components/AlgoBot";
+import { CookieBanner } from "@/components/CookieBanner";
+import Landing from "./pages/Landing";
+import Auth from "./pages/Auth";
+import StudentDashboard from "./pages/StudentDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
+import { StudentDashboardNew } from "./pages/StudentDashboardNew";
+import { ProfessorDashboardNew } from "./pages/ProfessorDashboardNew";
+import Aulas from "./pages/Aulas";
+import AulaDetail from "./pages/AulaDetail";
+import NotFound from "./pages/NotFound";
+import PaymentRequired from "./pages/PaymentRequired";
+import Pricing from "./pages/Pricing";
+import BigO from "./pages/BigO";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import About from "./pages/About";
+import AppMobile from "./pages/AppMobile";
+import DeviceTester from "./pages/DeviceTester";
+import Blog from "./pages/Blog";
+import Contact from "./pages/Contact";
+import PaymentSuccess from "./pages/PaymentSuccess";
+import VscodeExtension from "./pages/VscodeExtension";
+import ComplexityAnalyzer from "./pages/ComplexityAnalyzer";
+import TermsOfService from "./pages/TermsOfService";
+import Privacy from "./pages/Privacy";
+import Cookies from "./pages/Cookies";
+import Careers from "./pages/Careers";
+import Documentation from "./pages/Documentation";
+import Support from "./pages/Support";
+import FAQ from "./pages/FAQ";
+import Status from "./pages/Status";
+
+const queryClient = new QueryClient();
+
+const ConditionalLayout = () => {
+  const location = useLocation();
+  const isDashboardRoute = location.pathname.startsWith('/dashboard');
+
+  return (
+    <>
+      {!isDashboardRoute && <Navbar />}
+      <main className="flex-1">
+        <PageTransition>
+          <Routes>
+                <Route path="/" element={<Navigate to="/home" replace />} />
+                <Route path="/home" element={<Landing />} />
+                <Route path="/auth" element={<Auth />} />
+                <Route path="/login" element={<Auth />} />
+                <Route path="/payment/required" element={<PaymentRequired />} />
+                <Route path="/payment/success" element={<PaymentSuccess />} />
+
+                {/* Dashboard do Professor (Admin) - Novo Design */}
+                <Route
+                  path="/dashboard/*"
+                  element={
+                    <ProtectedRoute requireAdmin requirePayment>
+                      <ProfessorDashboardNew />
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* Dashboard do Aluno - Novo Design */}
+                <Route
+                  path="/dashboard/aluno/*"
+                  element={
+                    <ProtectedRoute requirePayment>
+                      <StudentDashboardNew />
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* Rota legada /admin redireciona para /dashboard */}
+                <Route
+                  path="/admin"
+                  element={<Navigate to="/dashboard" replace />}
+                />
+
+                <Route
+                  path="/aulas"
+                  element={
+                    <ProtectedRoute requirePayment>
+                      <Aulas />
+                    </ProtectedRoute>
+                  }
+                />
+
+                <Route path="/price" element={<Pricing />} />
+                <Route path="/big-o" element={<BigO />} />
+                <Route path="/sobre" element={<About />} />
+                <Route path="/app-mobile" element={<AppMobile />} />
+                <Route path="/dispositivos" element={<DeviceTester />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/contato" element={<Contact />} />
+                <Route path="/extensao-vscode" element={<VscodeExtension />} />
+                <Route path="/complexity" element={<ComplexityAnalyzer />} />
+                <Route
+                  path="/aulas/:id"
+                  element={
+                    <ProtectedRoute requirePayment>
+                      <AulaDetail />
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* Páginas do Rodapé */}
+                <Route path="/termos" element={<TermsOfService />} />
+                <Route path="/privacidade" element={<Privacy />} />
+                <Route path="/cookies" element={<Cookies />} />
+                <Route path="/carreiras" element={<Careers />} />
+                <Route path="/docs" element={<Documentation />} />
+                <Route path="/suporte" element={<Support />} />
+                <Route path="/faq" element={<FAQ />} />
+                <Route path="/status" element={<Status />} />
+
+                <Route path="*" element={<NotFound />} />
+          </Routes>
+        </PageTransition>
+      </main>
+      {!isDashboardRoute && <Footer />}
+      {/* AlgoBot - Chatbot flutuante (não mostrar nos dashboards) */}
+      {!isDashboardRoute && <AlgoBot />}
+      {/* Cookie Banner */}
+      <CookieBanner />
+    </>
+  );
+};
+
+const AppContent = () => {
+  const { isInitialLoading, setInitialLoadingComplete } = useLoading();
+
+  if (isInitialLoading) {
+    return <SplashScreen onLoadComplete={setInitialLoadingComplete} />;
+  }
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <ScrollToTop />
+      <RouteProgressBar />
+      <ConditionalLayout />
+    </div>
+  );
+};
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <LoadingProvider>
+      <ThemeProvider>
+        <CookieConsentProvider>
+          <AlgoBotProvider>
+            <TooltipProvider>
+              <Toaster />
+              <Sonner />
+              <BrowserRouter>
+                <AuthProvider>
+                  <AppContent />
+                </AuthProvider>
+              </BrowserRouter>
+            </TooltipProvider>
+          </AlgoBotProvider>
+        </CookieConsentProvider>
+      </ThemeProvider>
+    </LoadingProvider>
+  </QueryClientProvider>
+);
+
+export default App;

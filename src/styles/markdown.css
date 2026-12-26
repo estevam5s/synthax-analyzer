@@ -1,0 +1,297 @@
+/* Estilos globais para conteúdo markdown */
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estilo para seleção de texto */
+::selection {
+  background-color: hsl(var(--primary) / 0.2);
+  color: hsl(var(--foreground));
+}
+
+/* Container do markdown */
+.markdown-content {
+  font-size: 16px;
+  line-height: 1.8;
+  color: hsl(var(--foreground) / 0.9);
+}
+
+/* Headings com melhor espaçamento */
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  scroll-margin-top: 100px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.markdown-content h1:first-child,
+.markdown-content h2:first-child,
+.markdown-content h3:first-child {
+  margin-top: 0;
+}
+
+/* Links com hover suave */
+.markdown-content a {
+  position: relative;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: all 0.2s ease;
+}
+
+.markdown-content a:hover {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Code blocks com melhor contraste */
+.markdown-content pre {
+  border-radius: 8px;
+  overflow-x: auto;
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border));
+}
+
+.markdown-content pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Inline code */
+.markdown-content :not(pre) > code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--accent-foreground));
+  white-space: nowrap;
+}
+
+/* Tabelas responsivas */
+.markdown-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.markdown-content thead {
+  background: hsl(var(--muted) / 0.5);
+}
+
+.markdown-content th {
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid hsl(var(--border));
+}
+
+.markdown-content td {
+  padding: 10px 16px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.markdown-content tbody tr:hover {
+  background: hsl(var(--muted) / 0.3);
+  transition: background 0.2s ease;
+}
+
+.markdown-content tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Listas com melhor espaçamento */
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 2rem;
+  margin: 1rem 0;
+}
+
+.markdown-content li {
+  margin: 0.5rem 0;
+}
+
+.markdown-content li > ul,
+.markdown-content li > ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Blockquotes estilizados */
+.markdown-content blockquote {
+  border-left: 4px solid hsl(var(--primary));
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  background: hsl(var(--muted) / 0.3);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+
+.markdown-content blockquote p {
+  margin: 0.5rem 0;
+}
+
+.markdown-content blockquote p:first-child {
+  margin-top: 0;
+}
+
+.markdown-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Horizontal rules */
+.markdown-content hr {
+  margin: 2rem 0;
+  border: none;
+  border-top: 2px solid hsl(var(--border));
+  opacity: 0.5;
+}
+
+/* Imagens responsivas */
+.markdown-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Task lists (checkboxes) */
+.markdown-content input[type="checkbox"] {
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
+
+.markdown-content .task-list-item {
+  list-style-type: none;
+  margin-left: -1.5rem;
+}
+
+/* Melhor legibilidade em telas pequenas */
+@media (max-width: 768px) {
+  .markdown-content {
+    font-size: 15px;
+  }
+
+  .markdown-content h1 {
+    font-size: 2rem;
+  }
+
+  .markdown-content h2 {
+    font-size: 1.75rem;
+  }
+
+  .markdown-content h3 {
+    font-size: 1.5rem;
+  }
+
+  .markdown-content pre {
+    font-size: 13px;
+  }
+
+  .markdown-content table {
+    font-size: 14px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .markdown-content {
+    color: black;
+  }
+
+  .markdown-content pre {
+    border: 1px solid #ccc;
+    page-break-inside: avoid;
+  }
+
+  .markdown-content table {
+    page-break-inside: avoid;
+  }
+
+  .markdown-content img {
+    max-width: 100%;
+    page-break-inside: avoid;
+  }
+}
+
+/* Animação suave para elementos que entram na viewport */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.markdown-content > * {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Scrollbar personalizada para code blocks */
+.markdown-content pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+.markdown-content pre::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+.markdown-content pre::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+.markdown-content pre::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* Destaque de linha de código */
+.markdown-content .highlight-line {
+  background: hsl(var(--accent) / 0.1);
+  border-left: 3px solid hsl(var(--accent));
+  display: block;
+  margin: 0 -1rem;
+  padding: 0 1rem;
+}
+
+/* Tooltips para abreviações */
+.markdown-content abbr {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+/* Definições */
+.markdown-content dl {
+  margin: 1.5rem 0;
+}
+
+.markdown-content dt {
+  font-weight: 600;
+  margin-top: 1rem;
+  color: hsl(var(--primary));
+}
+
+.markdown-content dd {
+  margin-left: 2rem;
+  margin-bottom: 0.5rem;
+}

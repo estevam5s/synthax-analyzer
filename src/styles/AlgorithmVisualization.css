@@ -1,0 +1,561 @@
+.algorithm-visualization {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  min-height: 500px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  border-radius: 28px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(102, 126, 234, 0.15);
+  box-shadow:
+    0 8px 32px rgba(102, 126, 234, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.theme-dracula .algorithm-visualization {
+  background: linear-gradient(135deg, rgba(189, 147, 249, 0.08) 0%, rgba(255, 121, 198, 0.08) 100%);
+  border-color: rgba(189, 147, 249, 0.2);
+}
+
+/* ===== GRÁFICO DE COMPLEXIDADE ===== */
+.complexity-graph {
+  position: relative;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.theme-dracula .complexity-graph {
+  background: rgba(68, 71, 90, 0.3);
+  border-color: rgba(189, 147, 249, 0.1);
+}
+
+.graph-header {
+  margin-bottom: 16px;
+}
+
+.graph-title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.graph-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 0.3px;
+}
+
+.theme-dracula .graph-label {
+  color: #f8f8f2;
+}
+
+.graph-sublabel {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.theme-dracula .graph-sublabel {
+  color: #6272a4;
+}
+
+.graph-svg {
+  width: 100%;
+  height: 160px;
+  color: #999;
+}
+
+.theme-dracula .graph-svg {
+  color: #6272a4;
+}
+
+/* Card de informação da complexidade ativa */
+.complexity-info-card {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border-radius: 14px;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.theme-dracula .complexity-info-card {
+  background: linear-gradient(135deg, rgba(189, 147, 249, 0.1) 0%, rgba(255, 121, 198, 0.1) 100%);
+  border-color: rgba(189, 147, 249, 0.25);
+}
+
+.active-complexity-display {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+
+.complexity-name-large {
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: complexityPulse 2s ease-in-out infinite;
+}
+
+@keyframes complexityPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.complexity-label-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #555;
+  text-transform: capitalize;
+}
+
+.theme-dracula .complexity-label-text {
+  color: #a8a8a8;
+}
+
+.complexity-example {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 4px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+}
+
+.theme-dracula .complexity-example {
+  background: rgba(68, 71, 90, 0.4);
+  color: #a8a8a8;
+}
+
+.example-label {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.theme-dracula .example-label {
+  color: #bd93f9;
+}
+
+.curve-active {
+  opacity: 1;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px currentColor);
+  animation: curvePulse 2s ease-in-out infinite;
+}
+
+.curve-inactive {
+  opacity: 0.3;
+  stroke-width: 2;
+}
+
+.area-active {
+  opacity: 1;
+  animation: areaFade 2s ease-in-out infinite;
+}
+
+.area-inactive {
+  opacity: 0;
+}
+
+@keyframes curvePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes areaFade {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.2; }
+}
+
+.complexity-indicators {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.complexity-badge {
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.05);
+  color: #666;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.complexity-badge:hover {
+  background: rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.theme-dracula .complexity-badge {
+  background: rgba(255, 255, 255, 0.05);
+  color: #a8a8a8;
+}
+
+.theme-dracula .complexity-badge:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.complexity-badge.active {
+  background: var(--badge-color);
+  color: white;
+  border-color: var(--badge-color);
+  transform: scale(1.08);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.15),
+    0 0 20px var(--badge-color);
+}
+
+.complexity-badge.active:hover {
+  transform: scale(1.08);
+}
+
+/* ===== ÁRVORE BINÁRIA ===== */
+.binary-tree {
+  position: relative;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.theme-dracula .binary-tree {
+  background: rgba(68, 71, 90, 0.3);
+  border-color: rgba(189, 147, 249, 0.1);
+}
+
+.tree-svg {
+  width: 100%;
+  height: 180px;
+  color: #999;
+}
+
+.theme-dracula .tree-svg {
+  color: #6272a4;
+}
+
+.tree-connection {
+  animation: connectionPulse 3s ease-in-out infinite;
+}
+
+@keyframes connectionPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.tree-node {
+  animation: nodeAppear 0.5s ease-out forwards;
+  opacity: 0;
+  transform-origin: center;
+}
+
+@keyframes nodeAppear {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tree-node circle:first-child {
+  animation: nodePulse 3s ease-in-out infinite;
+}
+
+@keyframes nodePulse {
+  0%, 100% { r: 12; opacity: 0.15; }
+  50% { r: 14; opacity: 0.25; }
+}
+
+.tree-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.theme-dracula .tree-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.tree-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 0.3px;
+}
+
+.theme-dracula .tree-title {
+  color: #f8f8f2;
+}
+
+.tree-complexity {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-family: 'Courier New', monospace;
+}
+
+.theme-dracula .tree-complexity {
+  color: #8be9fd;
+  background: rgba(139, 233, 253, 0.1);
+}
+
+/* Animações dos nós */
+.node-circle {
+  animation: nodeGlow 3s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes nodeGlow {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  }
+  50% {
+    opacity: 0.85;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  }
+}
+
+.node-shadow {
+  animation: shadowPulse 3s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.2; }
+}
+
+/* ===== ALGORITMOS SHOWCASE ===== */
+.algorithms-showcase {
+  position: relative;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.theme-dracula .algorithms-showcase {
+  background: rgba(68, 71, 90, 0.3);
+  border-color: rgba(189, 147, 249, 0.1);
+}
+
+.showcase-header {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.theme-dracula .showcase-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.showcase-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 0.3px;
+}
+
+.theme-dracula .showcase-title {
+  color: #f8f8f2;
+}
+
+.algorithms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.algorithm-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  animation: cardAppear 0.5s ease-out backwards;
+}
+
+.algorithm-card:nth-child(1) { animation-delay: 0.1s; }
+.algorithm-card:nth-child(2) { animation-delay: 0.2s; }
+.algorithm-card:nth-child(3) { animation-delay: 0.3s; }
+.algorithm-card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.algorithm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(102, 126, 234, 0.3);
+}
+
+.theme-dracula .algorithm-card {
+  background: rgba(68, 71, 90, 0.4);
+  border-color: rgba(189, 147, 249, 0.1);
+}
+
+.theme-dracula .algorithm-card:hover {
+  background: rgba(68, 71, 90, 0.6);
+  border-color: rgba(189, 147, 249, 0.3);
+}
+
+.algorithm-icon {
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.algorithm-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+}
+
+.theme-dracula .algorithm-name {
+  color: #f8f8f2;
+}
+
+.algorithm-complexity {
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.theme-dracula .algorithm-complexity {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ===== PARTÍCULAS DE FUNDO ===== */
+.bg-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #667eea;
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleFloat 5s ease-in-out infinite;
+}
+
+.theme-dracula .particle {
+  background: #bd93f9;
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+  10% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateY(-20px) scale(1.2);
+  }
+  90% {
+    opacity: 0.3;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .algorithm-visualization {
+    max-width: 100%;
+    min-height: auto;
+    padding: 24px 16px;
+    gap: 16px;
+  }
+
+  .complexity-graph {
+    padding: 14px;
+  }
+
+  .graph-svg {
+    height: 140px;
+  }
+
+  .complexity-name-large {
+    font-size: 1.6rem;
+  }
+
+  .complexity-indicators {
+    gap: 5px;
+  }
+
+  .complexity-badge {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+}
+
+/* Z-index layers */
+.complexity-graph {
+  position: relative;
+  z-index: 1;
+}
